@@ -67,3 +67,20 @@
   d.addEventListener('click', function (e) { var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (c) window.rrnConsent(c); });
   document.body.appendChild(d);
 })();
+
+/* SM_NY_BANNER_START: New Year Udemy offer banner on every page. Hides itself after 29 Jan 2027 (IST). Remove this block on 29 Jan. */
+(function () {
+  var END = Date.parse('2027-01-30T00:00:00+05:30');
+  if (Date.now() >= END) { try { var o = document.querySelectorAll('.sm-offer-ny'); for (var i = 0; i < o.length; i++) o[i].parentNode.removeChild(o[i]); } catch (e) {} return; }
+  try { if (sessionStorage.getItem('sm_ny_closed') === '1') return; } catch (e) {}
+  if (document.getElementById('sm-ny-banner')) return;
+  var url = 'https://www.udemy.com/course/everyday-spoken-malayalam-a0-a1-speak-from-day-one/?couponCode=NEWYEAR2027';
+  var b = document.createElement('div');
+  b.id = 'sm-ny-banner'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'New Year offer');
+  b.style.cssText = 'background:#0E2240;color:#fff;font:600 14.5px/1.5 Arial,sans-serif;padding:9px 44px 9px 14px;text-align:center;position:relative;border-bottom:3px solid #C9A84C;z-index:101';
+  b.innerHTML = 'New Year offer: Spoken Malayalam courses by Reshmi R Nair, just $12.99 each \u2014 ends 29 Jan <a href="' + url + '" target="_blank" rel="nofollow sponsored noopener" style="display:inline-block;margin:2px 0 2px 8px;background:#C9A84C;color:#0E2240;padding:4px 14px;border-radius:999px;text-decoration:none;font-weight:700">\u2192 Start here</a><button type="button" aria-label="Close offer banner" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px">\u00d7</button>';
+  b.querySelector('button').addEventListener('click', function () { if (b.parentNode) b.parentNode.removeChild(b); try { sessionStorage.setItem('sm_ny_closed', '1'); } catch (e) {} });
+  var h = document.querySelector('header');
+  if (h && h.parentNode) h.parentNode.insertBefore(b, h); else document.body.insertBefore(b, document.body.firstChild);
+})();
+/* SM_NY_BANNER_END */
